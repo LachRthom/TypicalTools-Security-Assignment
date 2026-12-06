@@ -2,10 +2,7 @@
 
 An ASP.NET Core MVC web portal for a fictional tech products company, built for my Diploma of IT (Advanced Programming) at TAFE Queensland, 2024.
 
-This repo contains two versions:
-
-- **TypicalTools**: the original portal. Products and customer comments are stored in CSV files.
-- **TypicalTechTools**: a security-focused rebuild of the same portal (security assignment).
+This is the security-focused rebuild of the original portal (security assignment). The original CSV-based version has been removed from this repo.
 
 ## Features
 
@@ -14,7 +11,7 @@ This repo contains two versions:
 - Login with role-based access, and admin-only product management (create, edit, delete)
 - Warranty claim form download, and claim document upload
 
-## Security improvements (TypicalTechTools)
+## Security improvements
 
 - Moved from CSV files to a SQL Server database using Entity Framework Core, with migrations
 - User roles controlling what each user can access
@@ -33,9 +30,9 @@ This repo contains two versions:
 ## Running it locally
 
 1. Install the .NET SDK and SQL Server Express
-2. Open `TypicalTools.sln` in Visual Studio
-3. Run `Update-Database` in the Package Manager Console to create the database
-4. Run the project. A demo admin account is created on first run (see `DataAccess.cs`)
+2. Open the repo folder in VS Code (or `TypicalTechTools.sln` in Visual Studio)
+3. Create the database: `cd TypicalTechTools` then `dotnet ef database update`
+4. Run it: `dotnet run`. A demo admin account is seeded by the migrations (see `DataAccess.cs`)
 
 ## Notes
 
